@@ -1,6 +1,6 @@
 {
   "name": "sample-plugin",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Sample plugin configuration",
   "enabled": true,
   "entry": "index.js"
