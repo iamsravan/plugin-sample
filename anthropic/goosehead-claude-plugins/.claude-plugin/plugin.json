@@ -1,0 +1,17 @@
+{
+  "name": "goosehead",
+  "displayName": "Goosehead Insurance",
+  "version": "0.1.0",
+  "description": "Find Goosehead Insurance agents by US ZIP code, city or state, with agency, location and phone number, from the public Goosehead agent directory.",
+  "author": {
+    "name": "Goosehead Insurance Agency, LLC",
+    "url": "https://www.goosehead.com"
+  },
+  "homepage": "https://www.goosehead.com/agents/",
+  "repository": "https://github.com/REPLACE_OWNER/REPLACE_REPOSITORY",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://example.com/REPLACE_WITH_GOOSEHEAD_PLUGIN_DOCUMENTATION",
+  "privacyPolicyUrl": "https://www.goosehead.com/privacy-policy/",
+  "keywords": ["insurance", "agents", "goosehead"]
+}
