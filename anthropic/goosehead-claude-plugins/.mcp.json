@@ -2,7 +2,7 @@
   "mcpServers": {
     "goosehead": {
       "type": "http",
-      "url": "http://127.0.0.1:8080/"
+      "url": "https://fde-edge-dev-cus-001-g2d4awhab7gbdffg.a03.azurefd.net/"
     }
   }
 }
