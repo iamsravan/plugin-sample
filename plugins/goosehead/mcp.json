@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "goosehead": {
+      "type": "streamable-http",
+      "url": "https://fde-edge-dev-cus-001-g2d4awhab7gbdffg.a03.azurefd.net/"
+    }
+  }
+}

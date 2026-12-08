@@ -1,0 +1,4 @@
+interface:
+  display_name: Find Goosehead Agent
+  short_description: Search for Goosehead agents
+  default_prompt: Find a Goosehead insurance agent near me.

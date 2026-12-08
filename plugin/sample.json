@@ -1,7 +1,0 @@
-{
-  "name": "sample-plugin",
-  "version": "5.0.7",
-  "description": "Sample plugin configuration",
-  "enabled": true,
-  "entry": "index.js"
-}

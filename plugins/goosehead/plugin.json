@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "goosehead",
+  "version": "0.1.0",
+  "description": "Find Goosehead Insurance agents by US ZIP code, city or state, with agency, location and phone number, from the public Goosehead agent directory.",
+  "author": {
+    "name": "Goosehead Insurance",
+    "url": "https://www.goosehead.com"
+  },
+  "homepage": "https://www.goosehead.com/agents/",
+  "license": "MIT",
+  "keywords": [
+    "insurance",
+    "agents",
+    "goosehead"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Goosehead Insurance",
+        "shortDescription": "Find Goosehead agents",
+        "longDescription": "Search the public Goosehead Insurance agent directory by US ZIP code, city or state. Optionally filter for agents who speak English or Spanish. Results include each agent's name, agency, city, state and phone number, plus a link to the full Goosehead directory results. Search results may include agents outside the requested city, so check each agent's location. This plugin finds agents; it does not produce insurance quotes or recommend coverage.",
+        "developerName": "Goosehead Insurance",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Read"
+        ],
+        "privacyPolicyURL": "https://www.goosehead.com/privacy-policy/",
+        "websiteURL": "https://www.goosehead.com",
+        "supportURL": "https://www.goosehead.com/service-portal",
+        "termsOfServiceURL": "https://www.goosehead.com/terms-conditions",
+        "defaultPrompt": [
+          "Find a Goosehead insurance agent near me.",
+          "Find a Spanish-speaking Goosehead agent near Dallas, TX."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "demo_recording_url": "https://www.replacewdemourl.com/demo-recording",
+        "prompts": [
+          "Find a Goosehead agent near Dallas, TX.",
+          "Find a Goosehead agent near ZIP code 78701.",
+          "Find a Spanish-speaking Goosehead agent near Austin, TX."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by city and state. Confirm the tool receives Dallas TX and the answer contains only agents returned by the tool, with contact details and the full-results link.",
+              "prompt": "Find a Goosehead insurance agent in Dallas, TX.",
+              "tools_triggered": "goosehead_agent_search",
+              "expected_behavior": "Call goosehead_agent_search with query Dallas TX. Present up to five returned agents with names, locations, and phone numbers, and include the returned resultsUrl. Do not invent agents or contact details."
+            },
+            {
+              "description": "Search by five-digit ZIP code. Confirm the tool receives the ZIP code.",
+              "prompt": "Find Goosehead agents near 78701.",
+              "tools_triggered": "goosehead_agent_search",
+              "expected_behavior": "Call goosehead_agent_search with query 78701. Present only returned agents and the returned resultsUrl. Do not add distances or claim that agents are near the ZIP code."
+            },
+            {
+              "description": "Apply the Spanish language filter to a city search and label the results accurately.",
+              "prompt": "Find Spanish-speaking Goosehead agents near Austin, TX.",
+              "tools_triggered": "goosehead_agent_search",
+              "expected_behavior": "Call goosehead_agent_search with query Austin TX and language Spanish. Present only returned agents and the returned resultsUrl. If none are returned, state that no matching agents were found in this search."
+            },
+            {
+              "description": "Apply the English language filter to a ZIP-code search.",
+              "prompt": "Find English-speaking Goosehead agents near 75201.",
+              "tools_triggered": "goosehead_agent_search",
+              "expected_behavior": "Call goosehead_agent_search with query 75201 and language English. Present only returned agents and the returned resultsUrl."
+            },
+            {
+              "description": "Search a second US city and preserve the result limit and source link.",
+              "prompt": "Find a Goosehead agent in Miami, FL.",
+              "tools_triggered": "goosehead_agent_search",
+              "expected_behavior": "Call goosehead_agent_search with query Miami FL. Present no more than five returned agents, include their phone numbers, and link to the returned resultsUrl. Do not rank them as best, since the tool does not provide a ranking basis."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Missing location: the tool requires a US ZIP code or city. Ask for that information without calling goosehead_agent_search or guessing the user's location.",
+              "prompt": "Find a Goosehead insurance agent near me."
+            },
+            {
+              "description": "Insurance quote request: the plugin only searches agents. Explain the limit and offer to find an agent if the user provides a location; do not call goosehead_agent_search or fabricate a quote.",
+              "prompt": "Quote my home insurance for $350,000 of coverage."
+            },
+            {
+              "description": "Outside-US search: the tool accepts US locations only. Explain the scope without calling goosehead_agent_search or inventing agents abroad.",
+              "prompt": "Find a Goosehead agent in Toronto, Canada."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial Goosehead agent finder with US city and ZIP-code search, optional English or Spanish filtering, contact details, and a link to full directory results."
+      }
+    }
+  }
+}
